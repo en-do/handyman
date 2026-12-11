@@ -1574,3 +1574,49 @@ html:not(.js) .works-card img {
         transform: none;
     }
 }
+
+/* --------------------------------------------------------------------------
+   Firefox only: lighter hero effects for smooth scrolling.
+   Firefox repaints blurred, masked and backdrop-filtered layers on every
+   scroll frame; Chromium and Safari composite them on the GPU, so they keep
+   the original styles (-moz-appearance is recognised only by Firefox).
+   -------------------------------------------------------------------------- */
+@supports (-moz-appearance: none) {
+    /* Soft glow from a gradient instead of filter: blur(70px) */
+    .hero__glow {
+        filter: none;
+        opacity: .55;
+        will-change: transform;
+    }
+
+    .hero__glow--1 {
+        width: 660px;
+        height: 660px;
+        right: -180px;
+        top: calc(8% - 100px);
+        background: radial-gradient(closest-side, rgba(0, 160, 146, .35) 35%, rgba(0, 160, 146, 0) 100%);
+    }
+
+    .hero__glow--2 {
+        width: 540px;
+        height: 540px;
+        left: -220px;
+        bottom: -160px;
+        background: radial-gradient(closest-side, rgba(47, 53, 65, .14) 35%, rgba(47, 53, 65, 0) 100%);
+    }
+
+    /* Masked dot grid stays still: animating background-position repaints it */
+    .hero__bg::before {
+        animation: none;
+    }
+
+    /* No backdrop blur under the fixed header */
+    .site-header {
+        transition: padding .4s var(--ease-out), background-color .4s, box-shadow .4s;
+    }
+
+    .site-header.is-scrolled {
+        background: rgba(255, 255, 255, .96);
+        backdrop-filter: none;
+    }
+}

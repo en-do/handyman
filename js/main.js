@@ -172,6 +172,9 @@ $(function () {
         gridItems.forEach(function (item) { gridObserver.observe(item); });
     }
 
+    // Reveal animations are wired up: tell the fail-safe in <head> not to undo them.
+    window.siteReady = true;
+
     var filter = document.querySelector('.works-filter');
     var indicator = document.querySelector('.works-filter__indicator');
 
